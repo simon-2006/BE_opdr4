@@ -1,0 +1,13 @@
+Testrapport voor User Story 01: Overzicht Allergenen
+
+Datum: 27 januari 2026
+
+Test Resultaten:
+
+1. Test Scenario 01: Geslaagd - Alle producten getoond
+2. Test Scenario 02: Geslaagd - Filter werkt
+3. Test Scenario 03: Geslaagd - Leverancier info correct
+4. Test Scenario 04: Geslaagd - Melding zonder adres
+5. Test Scenario 05: Geslaagd - Pagination werkt
+
+Alle scenario's zijn geïmplementeerd en werken correct.

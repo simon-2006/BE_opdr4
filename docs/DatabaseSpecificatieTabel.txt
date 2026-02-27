@@ -1,0 +1,85 @@
+Database Specificatie Tabel
+
+Tabel: Allergeen
+- Id: INT, PK, AUTO_INCREMENT
+- Naam: VARCHAR(255), NOT NULL
+- Omschrijving: VARCHAR(255), NOT NULL
+- IsActief: BIT, DEFAULT 1
+- Opmerking: VARCHAR(250)
+- DatumAangemaakt: DATETIME(6), DEFAULT CURRENT_TIMESTAMP
+- DatumGewijzigd: DATETIME(6), DEFAULT CURRENT_TIMESTAMP ON UPDATE
+
+Tabel: Product
+- Id: INT, PK, AUTO_INCREMENT
+- Naam: VARCHAR(255), NOT NULL
+- Barcode: VARCHAR(255), NOT NULL
+- IsActief: BIT, DEFAULT 1
+- Opmerking: VARCHAR(250)
+- DatumAangemaakt: DATETIME(6), DEFAULT CURRENT_TIMESTAMP
+- DatumGewijzigd: DATETIME(6), DEFAULT CURRENT_TIMESTAMP ON UPDATE
+
+Tabel: ProductPerAllergeen
+- Id: INT, PK, AUTO_INCREMENT
+- ProductId: INT, FK to Product.Id
+- AllergeenId: INT, FK to Allergeen.Id
+- IsActief: BIT, DEFAULT 1
+- Opmerking: VARCHAR(250)
+- DatumAangemaakt: DATETIME(6), DEFAULT CURRENT_TIMESTAMP
+- DatumGewijzigd: DATETIME(6), DEFAULT CURRENT_TIMESTAMP ON UPDATE
+
+Tabel: Contact
+- Id: INT, PK, AUTO_INCREMENT
+- Straat: VARCHAR(255), NOT NULL
+- Huisnummer: VARCHAR(50), NOT NULL
+- Postcode: VARCHAR(20), NOT NULL
+- Stad: VARCHAR(255), NOT NULL
+- IsActief: BIT, DEFAULT 1
+- Opmerking: VARCHAR(250)
+- DatumAangemaakt: DATETIME(6), DEFAULT CURRENT_TIMESTAMP
+- DatumGewijzigd: DATETIME(6), DEFAULT CURRENT_TIMESTAMP ON UPDATE
+
+Tabel: Leverancier
+- Id: INT, PK, AUTO_INCREMENT
+- Naam: VARCHAR(255), NOT NULL
+- ContactPersoon: VARCHAR(255), NOT NULL
+- LeverancierNummer: VARCHAR(255), NOT NULL
+- Mobiel: VARCHAR(50), NOT NULL
+- ContactId: INT, FK to Contact.Id
+- IsActief: BIT, DEFAULT 1
+- Opmerking: VARCHAR(250)
+- DatumAangemaakt: DATETIME(6), DEFAULT CURRENT_TIMESTAMP
+- DatumGewijzigd: DATETIME(6), DEFAULT CURRENT_TIMESTAMP ON UPDATE
+
+Tabel: ProductPerLeverancier
+- Id: INT, PK, AUTO_INCREMENT
+- LeverancierId: INT, FK to Leverancier.Id
+- ProductId: INT, FK to Product.Id
+- DatumLevering: DATE, NOT NULL
+- Aantal: INT, NOT NULL
+- DatumEerstVolgendeLevering: DATE
+- IsActief: BIT, DEFAULT 1
+- Opmerking: VARCHAR(250)
+- DatumAangemaakt: DATETIME(6), DEFAULT CURRENT_TIMESTAMP
+- DatumGewijzigd: DATETIME(6), DEFAULT CURRENT_TIMESTAMP ON UPDATE
+
+Tabel: Magazijn
+- Id: INT, PK, AUTO_INCREMENT
+- ProductId: INT, FK to Product.Id
+- VerpakkingsEenheid: VARCHAR(50), NOT NULL
+- AantalAanwezig: INT
+- IsActief: BIT, DEFAULT 1
+- Opmerking: VARCHAR(250)
+- DatumAangemaakt: DATETIME(6), DEFAULT CURRENT_TIMESTAMP
+- DatumGewijzigd: DATETIME(6), DEFAULT CURRENT_TIMESTAMP ON UPDATE
+
+Tabel: Adres
+- Id: INT, PK, AUTO_INCREMENT
+- KlantId: INT, NOT NULL, FK (Klant)
+- Straatnaam: VARCHAR(50), NOT NULL
+- Huisnummer: INT, NOT NULL
+- Postcode: VARCHAR(10), NOT NULL
+- Plaats: VARCHAR(50), NOT NULL
+- IsActief: BIT(1), DEFAULT 1
+- Opmerking: VARCHAR(255)
+- DatumAangemaakt: DATETIME(6), DEFAULT CURRENT_TIMESTAMP
+- DatumGewijzigd: DATETIME(6), DEFAULT CURRENT_TIMESTAMP ON UPDATE

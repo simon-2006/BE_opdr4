@@ -1,0 +1,22 @@
+Testplan voor User Story 01: Overzicht Allergenen
+
+1. Test Scenario 01: Overzicht zonder filter
+   - Stap 1: Ga naar Overzicht Allergenen pagina
+   - Verwacht: Alle producten met allergenen worden getoond, gesorteerd op naam
+
+2. Test Scenario 02: Filter op Lactose
+   - Stap 1: Selecteer Lactose in dropdown
+   - Stap 2: Klik Maak selectie
+   - Verwacht: Alleen producten met Lactose worden getoond
+
+3. Test Scenario 03: Klik op info link voor Kruis Drop
+   - Stap 1: Klik op ? voor Kruis Drop
+   - Verwacht: Leverancier info pagina met adres
+
+4. Test Scenario 04: Klik op info link voor Drop Ninja's
+   - Stap 1: Klik op ? voor Drop Ninja's
+   - Verwacht: Leverancier info pagina zonder adres, met melding
+
+5. Test Scenario 05: Pagination
+   - Stap 1: Controleer dat max 4 producten per pagina
+   - Verwacht: Pagination links aanwezig

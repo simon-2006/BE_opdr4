@@ -1,0 +1,20 @@
+Class Diagram for User Story 01
+
+Classes:
+
+1. OverzichtAllergenenController
+   - Methods:
+     - index(Request $request): View
+     - showLeverancier($productId): View
+
+2. AllergeenModel
+   - Methods:
+     - sp_getAllAllergenen(): array
+     - sp_CreateAllergeen($naam, $omschrijving): int
+     - sp_DeleteAllergeen($id): int
+     - sp_GetAllergeenById($id): object
+     - sp_UpdateAllergeen($id, $naam, $omschrijving): int
+
+Relationships:
+- OverzichtAllergenenController uses AllergeenModel for getting allergens list
+- OverzichtAllergenenController calls stored procedures via DB facade
