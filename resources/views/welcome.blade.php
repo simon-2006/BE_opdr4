@@ -24,6 +24,15 @@
         <header class="w-full text-sm mb-6 not-has-[nav]:hidden" style="position:relative; min-height:56px;">
             {{-- Navigatie verplaatst naar dashboard --}}
         </header>
+        {{-- vaste knop buiten header zodat hij altijd zichtbaar is --}}
+        @auth
+            <div class="fixed top-6 end-6 z-50">
+                <a href="{{ route('dashboard') }}"
+                   class="inline-flex items-center gap-1 px-4 py-2 bg-white text-black border border-neutral-300 rounded-full shadow-md hover:shadow-lg transition-transform duration-150 transform hover:-translate-y-0.5 focus:outline-none focus:ring-2 focus:ring-green-300 dark:bg-neutral-800 dark:text-black dark:border-neutral-700">
+                    <span class="font-medium">Dashboard</span>
+                </a>
+            </div>
+        @endauth
         <div class="flex items-center justify-center w-full transition-opacity opacity-100 duration-750 lg:grow starting:opacity-0">
             <main class="flex max-w-[335px] w-full flex-col-reverse lg:max-w-4xl lg:flex-row">
                 {{-- Dashboard-link staat nu rechtsboven --}}
